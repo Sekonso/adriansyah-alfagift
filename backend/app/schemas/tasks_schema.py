@@ -22,6 +22,13 @@ class TaskResponse(BaseModel):
         from_attributes = True
 
 
+class TasksStatsResponse(BaseModel):
+    total: int
+    todo: int
+    in_progress: int
+    done: int
+
+
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255)
     description: str = ""
