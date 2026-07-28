@@ -30,9 +30,9 @@ class Task(Base):
     )
 
     status = Column(
-        Enum("todo", "in_progress", "done", name="task_status"),
+        Enum("Todo", "In Progress", "Done", name="task_status"),
         nullable=False,
-        default="todo",
+        default="Todo",
     )
 
     created_at = Column(

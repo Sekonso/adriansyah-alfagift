@@ -5,17 +5,17 @@ sample_tasks = [
     Task(
         title="Initialize app",
         description="Lorem ipsum dolor sit amet",
-        status="todo",
+        status="Todo",
     ),
     Task(
         title="Setup database",
         description="Lorem ipsum dolor sit amet",
-        status="in_progress",
+        status="In Progress",
     ),
     Task(
         title="Setup base functionality",
         description="Lorem ipsum dolor sit amet",
-        status="todo",
+        status="Done",
     ),
 ]
 

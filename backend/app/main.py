@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.concurrency import asynccontextmanager
-from backend.app.routers import task_router
+from app.routers import task_router
 from app.db.database import engine, Base
+from app.error_handlers import register_exception_handlers
 
 
 @asynccontextmanager
@@ -11,6 +12,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+register_exception_handlers(app)
 
 
 @app.get("/")
