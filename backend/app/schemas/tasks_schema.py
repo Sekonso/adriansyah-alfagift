@@ -1,5 +1,6 @@
 from datetime import datetime
 from enum import Enum
+from typing import Optional
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -9,7 +10,7 @@ class TaskStatus(str, Enum):
     DONE = "Done"
 
 
-class TaskData(BaseModel):
+class TaskResponse(BaseModel):
     id: int
     title: str
     description: str
@@ -19,16 +20,6 @@ class TaskData(BaseModel):
 
     class Config:
         from_attributes = True
-
-
-# GET /tasks
-class TaskListResponse(BaseModel):
-    message: str
-    data: list[TaskData]
-
-
-# POST /tasks
-from pydantic import BaseModel, Field, field_validator
 
 
 class TaskCreate(BaseModel):
@@ -44,6 +35,18 @@ class TaskCreate(BaseModel):
             raise ValueError("Title cannot be empty or just whitespace")
         return value
 
-class TaskCreateResponse(BaseModel):
-    message: str
-    data: TaskData
+
+class TaskUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    description: Optional[str] = None
+    status: Optional[TaskStatus] = None
+
+    @field_validator("title")
+    @classmethod
+    def validate_title(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError("Title cannot be empty or just whitespace")
+        return value
