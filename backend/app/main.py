@@ -6,6 +6,7 @@ from app.db.database import engine, Base
 from app.error_handlers import register_exception_handlers
 from app.core.config import FRONTEND_URL
 
+print(FRONTEND_URL)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,11 +16,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-origins = [FRONTEND_URL]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=[FRONTEND_URL],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

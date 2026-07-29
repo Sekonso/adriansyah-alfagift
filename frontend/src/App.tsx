@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TaskCard from "@/components/TaskCard";
+import TaskList from "./components/TaskList";
 
 function App() {
   return (
@@ -12,8 +12,8 @@ function App() {
       </header>
 
       <main className="min-h-0">
-        <div className="mx-auto h-full max-w-xl overflow-y-auto px-4 py-4">
-          <TaskCard></TaskCard>
+        <div className="mx-auto h-full max-w-xl px-4 py-4">
+          <TaskList />
         </div>
       </main>
 
