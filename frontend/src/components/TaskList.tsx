@@ -4,6 +4,7 @@ import TaskCard from "@/components/TaskCard";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { TaskEditForm } from "./TaskEditForm";
+import { LoaderIcon } from "lucide-react";
 
 function TaskList() {
   const statusList: TaskStatusFilter[] = ["Semua", "Todo", "In Progress", "Done"];
@@ -20,10 +21,20 @@ function TaskList() {
   };
 
   // Render: Loading
-  if (isPending) return <p>Loading...</p>;
+  if (isPending)
+    return (
+      <div className="h-40 flex justify-center items-center">
+        <LoaderIcon className="animate-spin" />
+      </div>
+    );
 
   // Render: Error
-  if (error) return <p>Something went wrong</p>;
+  if (error)
+    return (
+      <div className="h-40 flex justify-center items-center">
+        <p>Failed to retrieve Tasks.</p>
+      </div>
+    );
 
   let tasks = data ?? [];
 
@@ -60,7 +71,10 @@ function TaskList() {
 
       {/* Task List */}
       {tasks.length === 0 ? (
-        <p>There is no task yet</p>
+        // Render: empty
+        <div className="h-40 flex justify-center items-center">
+          <p>There is no task yet</p>
+        </div>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
           {tasks.map((task) => (

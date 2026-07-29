@@ -4,10 +4,22 @@ Tack managemenet web app. Built as a required technical test assignment for the 
 
 # Table of Contents
 
+Tech Stack
+
 - [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [BACKEND STRUCTURE](#backend-structure)
-- [How to Run the Backend](#how-to-run-the-backend)
+  - [Main requirements](#main-requirements)
+  - [Backend](#backend)
+  - [Frontend](#frontend)
+
+Folder Structures
+
+- [Structure (project)](#structure-project)
+- [Structure (Backend)](#structure-backend)
+- [Structure (Frontend)](#structure-frontend)
+
+Backend
+
+- [Backend (How to run)](#backend-how-to-run)
   - [1. Move the root directory on your terminal to backend directory](#1-move-the-root-directory-on-your-terminal-to-backend-directory)
   - [2. Create and activate the virtual environment](#2-create-and-activate-the-virtual-environment)
   - [3. Install dependencies](#3-install-dependencies)
@@ -15,30 +27,47 @@ Tack managemenet web app. Built as a required technical test assignment for the 
   - [5. Configure environment variables](#5-configure-environment-variables)
   - [6. Run the server](#6-run-the-server)
   - [6.1 Run a seeder (optional)](#61-run-a-seeder-optional)
-- [Environment Variables (backend)](#environment-variables-backend)
-- [API Endpoints](#api-endpoints)
+- [Backend (Environment Variables)](#backend-environment-variables)
+- [Backend (API Endpoints)](#backend-api-endpoints)
   - [1. GET /tasks](#1-get-tasks)
   - [2. POST /tasks](#2-post-tasks)
   - [3. PUT /tasks/{id}](#3-put-tasksid)
   - [4. DELETE /tasks/{id}](#4-delete-tasksid)
   - [5. GET /tasks/stats](#5-get-tasksstats)
-- [Backend notes](#backend-notes)
-- [How to Run the Frontend](#how-to-run-the-frontend)
+- [Backend (notes)](#backend-notes)
+
+Frontend
+
+- [Frontend (How to run)](#frontend-how-to-run)
+  - [1. Move the root directory to the frontend directory](#1-move-the-root-directory-to-the-frontend-directory)
+  - [2. Install all the required dependencies](#2-install-all-the-required-dependencies)
+  - [3. Configure environment variables](#3-configure-environment-variables-1)
+  - [5. Run the frontend app in the development server](#5-run-the-frontend-app-in-the-development-server)
+- [Frontend (Environment Variables)](#frontend-environment-variables)
 
 ## Tech Stack
 
-**Backend**
+### Main requirements
+
+- Python [3.14.6]
+- Node.JS [26.1.0]
+- PostgreSQL [18.4]
+
+### Backend
 
 - FastAPI (API Framework)
 - PostgreSQL (Database)
 - SQLAlchemy (ORM)
 - Uvicorn (Server)
 
-**Frontend**
+### Frontend
 
-- coming soon
+- React (Front-end library)
+- Tailwind CSS (CSS Framework)
+- Shadcn (Component libary)
+- Vite (Module bundlers)
 
-## Project Structure
+## Structure (project)
 
 Here is the general structure of this project. The more detailed structure of the stack can be seen on backend/frontend structure section.
 
@@ -49,7 +78,7 @@ Here is the general structure of this project. The more detailed structure of th
 └── README.md
 ```
 
-## BACKEND STRUCTURE
+## Structure (Backend)
 
 The backend can be stuctured as below
 
@@ -76,7 +105,30 @@ backend/
 │   ├── pyproject.py
 ```
 
-## How to Run the Backend
+## Structure (Frontend)
+
+The frontend can be stuctured as below
+
+```
+frontend/
+│   ├── node_modules/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   ├── types/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── .env
+│   ├── index.html
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   ├── package.json
+│   ├── components.json
+```
+
+## Backend (How to run)
 
 ### 1. Move the root directory on your terminal to backend directory
 
@@ -122,7 +174,7 @@ Create `.env` file and fill the required variables. The references can be seen o
 cp .env.example .env
 ```
 
-Take a look at [Environment Variables](#environment-variables) for all the required env list.
+Take a look at [Environment Variables](#backend-environment-variables) for all the required env list.
 
 ### 6. Run the server
 
@@ -144,18 +196,18 @@ Then run:
 python app/db/seeder.py
 ```
 
-## Environment Variables (backend)
+## Backend (Environment Variables)
 
 Create here is the list of `.env` required variables to fill for the backend to run:
 
-| Variable       | Deskripsi                                   | Contoh                                                  |
-| -------------- | ------------------------------------------- | ------------------------------------------------------- |
-| `DATABASE_URL` | Connection string PostgreSQL                | `postgresql://username:password@localhost:port/db_name` |
-| `FRONTEND_URL` | The url of current running frontend project | `http://localhost:3000`                                 |
+| Variable       | Deskripsi                                              | Contoh                                                  |
+| -------------- | ------------------------------------------------------ | ------------------------------------------------------- |
+| `DATABASE_URL` | Connection string PostgreSQL                           | `postgresql://username:password@localhost:port/db_name` |
+| `FRONTEND_URL` | The url of current running frontend project (For CORS) | `http://localhost:port`                                 |
 
 See `.env.example` for the references.
 
-## API Endpoints
+## Backend (API Endpoints)
 
 ### 1. `GET /tasks`
 
@@ -208,6 +260,7 @@ Create a new task.
   "updated_at": "2025-07-15T11:00:00"
 }
 ```
+
 **Response `422 Unprocessable Content`**
 
 ```json
@@ -257,7 +310,7 @@ Update a task by id.
 }
 ```
 
-**Response**  `404 Not Found`
+**Response** `404 Not Found`
 
 ```json
 {
@@ -302,8 +355,47 @@ Get statistics of the tasks.
 
 ## Backend notes
 
-- Tables are automatically created while database must be created during setup.
+- App server restart is required after configuring `.env`
+- Tables are automatically created when app start, but the database must be created during setup.
 
-## How to Run the Frontend
+## Frontend (How to run)
 
-Coming soon...
+### 1. Move the root directory to the frontend directory
+
+```bash
+cd frontend
+```
+
+### 2. Install all the required dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create `.env` file and fill the required variables. The references can be seen on `.env.example`
+
+```bash
+cp .env.example .env
+```
+
+Take a look at [Environment Variables](#frontend-environment-variables) for all the required env list.
+
+### 5. Run the frontend app in the development server
+
+After everything is setup. Run the app using scripts below
+
+```bash
+npm run dev
+```
+
+## Frontend (Environment Variables)
+
+Create here is the list of `.env` required variables to fill for the frontend to run:
+
+| Variable       | Deskripsi       | Contoh                  |
+| -------------- | --------------- | ----------------------- |
+| `VITE_API_URL` | Api url address | `http://localhost:port` |
+
+See `.env.example` for the references.
