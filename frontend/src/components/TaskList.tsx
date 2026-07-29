@@ -120,7 +120,7 @@ function filterTasksByActiveStatus(tasks: Task[], activeStatus: TaskStatusFilter
 
 function sortTasksByCreated(tasks?: Task[]): Task[] {
   return [...(tasks ?? [])].sort(
-    (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
 }
 

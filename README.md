@@ -1,6 +1,6 @@
 # Task Tracker
 
-Tack managemenet web app. Built as a required technical test assignment for the recruitment of internship in PT. Global Loyalty Indonesia
+Tack managemenet web app. Built as an assignment for technical test in maganghub internship in PT. Global Loyalty Indonesia.
 
 # Table of Contents
 
@@ -44,6 +44,7 @@ Frontend
   - [3. Configure environment variables](#3-configure-environment-variables-1)
   - [5. Run the frontend app in the development server](#5-run-the-frontend-app-in-the-development-server)
 - [Frontend (Environment Variables)](#frontend-environment-variables)
+- [Frontend (notes)](#frontend-notes)
 
 ## Tech Stack
 
@@ -143,11 +144,8 @@ cd backend
 python -m venv .venv
 
 # 2. Activate virtual environment
-# Windows
-.venv\Scripts\activate
-
-# macOS/Linux
-source .venv/bin/activate
+# git bash
+source .venv/Scripts/activate
 ```
 
 ### 3. Install dependencies
@@ -200,7 +198,7 @@ python app/db/seeder.py
 
 Create here is the list of `.env` required variables to fill for the backend to run:
 
-| Variable       | Deskripsi                                              | Contoh                                                  |
+| Variable       | Description                                            | Example                                                 |
 | -------------- | ------------------------------------------------------ | ------------------------------------------------------- |
 | `DATABASE_URL` | Connection string PostgreSQL                           | `postgresql://username:password@localhost:port/db_name` |
 | `FRONTEND_URL` | The url of current running frontend project (For CORS) | `http://localhost:port`                                 |
@@ -353,7 +351,7 @@ Get statistics of the tasks.
 }
 ```
 
-## Backend notes
+## Backend (notes)
 
 - App server restart is required after configuring `.env`
 - Tables are automatically created when app start, but the database must be created during setup.
@@ -394,8 +392,12 @@ npm run dev
 
 Create here is the list of `.env` required variables to fill for the frontend to run:
 
-| Variable       | Deskripsi       | Contoh                  |
+| Variable       | Description     | Example                 |
 | -------------- | --------------- | ----------------------- |
 | `VITE_API_URL` | Api url address | `http://localhost:port` |
 
 See `.env.example` for the references.
+
+## Frontend (notes)
+
+- Frontend might can't request to API due to CORS issue. Appropriate `FRONTEND_URL` need to be filled the backend `.env` so it can register the frontend address to the CORS. Then restart the API to apply changes

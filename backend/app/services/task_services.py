@@ -5,7 +5,7 @@ from app.schemas.tasks_schema import TaskCreate, TaskUpdate
 
 
 def read_tasks(db: Session):
-    result = db.execute(select(Task))
+    result = db.execute(select(Task).order_by(Task.created_at.desc()))
 
     return result.scalars().all()
 
