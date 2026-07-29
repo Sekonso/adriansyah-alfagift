@@ -30,6 +30,7 @@ export function TaskCreateForm() {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorDetails, setErrorDetails] = useState<ValidationErrorDetail[]>([]);
+  const [submitError, setSubmitError] = useState(false);
   const queryClient = useQueryClient();
 
   const getFieldError = (field: string) =>
@@ -47,6 +48,8 @@ export function TaskCreateForm() {
 
     try {
       setIsLoading(true);
+      setErrorDetails([]);
+      setSubmitError(false);
 
       // Send data
       const API_URL = import.meta.env.VITE_API_URL;
@@ -72,15 +75,18 @@ export function TaskCreateForm() {
       setOpen(false);
       formElement.reset();
       setErrorDetails([]);
+      setSubmitError(false);
 
       // Feedback
       queryClient.invalidateQueries({ queryKey: ["tasks-list"] });
+      queryClient.invalidateQueries({ queryKey: ["tasks-stats"] });
       toast.add({
         type: "success",
         description: "New task successfully created."
       });
     } catch (err) {
       console.error("Failed to create task:", err);
+      setSubmitError(true);
     } finally {
       setIsLoading(false);
     }
@@ -145,6 +151,10 @@ export function TaskCreateForm() {
                 </SelectContent>
               </Select>
             </Field>
+
+            {submitError && (
+              <p className="text-sm text-destructive">Server failed to submit the form</p>
+            )}
           </FieldGroup>
 
           <DialogFooter>

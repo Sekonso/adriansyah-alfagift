@@ -3,10 +3,12 @@ import type { Task, TaskStatus } from "@/types/Task";
 import TaskCard from "@/components/TaskCard";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { TaskEditForm } from "./TaskEditForm";
 
 function TaskList() {
   const statusList: TaskStatusFilter[] = ["Semua", "Todo", "In Progress", "Done"];
   const [activeStatus, setActiveStatus] = useState<TaskStatusFilter>("Semua");
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const { data, isPending, error } = useQuery({
     queryKey: ["tasks-list"],
@@ -56,15 +58,24 @@ function TaskList() {
 
       <div className="py-4"></div>
 
+      {/* Task List */}
       {tasks.length === 0 ? (
         <p>There is no task yet</p>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} className="shrink-0" />
+            <TaskCard key={task.id} task={task} className="shrink-0" onEdit={setEditingTask} />
           ))}
         </div>
       )}
+
+      <TaskEditForm
+        task={editingTask}
+        open={editingTask !== null}
+        onOpenChange={(open) => {
+          if (!open) setEditingTask(null);
+        }}
+      />
     </div>
   );
 }

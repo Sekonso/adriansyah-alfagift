@@ -15,8 +15,81 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronDown, SquarePen, Trash } from "lucide-react";
 import type { Task, TaskStatus } from "@/types/Task";
+import { toast } from "@/components/ui/toast";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTrigger
+} from "./ui/dialog";
 
-function TaskCard({ task, className }: { task: Task; className?: string }) {
+function TaskCard({
+  task,
+  className,
+  onEdit
+}: {
+  task: Task;
+  className?: string;
+  onEdit: (task: Task) => void;
+}) {
+  const statusOptions: TaskStatus[] = ["Todo", "In Progress", "Done"];
+  const queryClient = useQueryClient();
+
+  const deleteHandler = () => {
+    const id = task.id;
+    const API_URL = import.meta.env.VITE_API_URL;
+
+    toast.promise(
+      (async () => {
+        const res = await fetch(`${API_URL}/tasks/${id}`, { method: "DELETE" });
+
+        if (!res.ok) {
+          throw new Error(`Request failed: ${res.status}`);
+        }
+      })(),
+      {
+        loading: "Deleting task…",
+        success: () => {
+          queryClient.invalidateQueries({ queryKey: ["tasks-list"] });
+          queryClient.invalidateQueries({ queryKey: ["tasks-card"] });
+          return "Task successfully deleted.";
+        },
+        error: "Failed to delete task."
+      }
+    );
+  };
+
+  const handleStatusUpdate = (status: TaskStatus) => {
+    const id = task.id;
+    const API_URL = import.meta.env.VITE_API_URL;
+
+    toast.promise(
+      (async () => {
+        const res = await fetch(`${API_URL}/tasks/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Request failed: ${res.status}`);
+        }
+      })(),
+      {
+        loading: "Updating status…",
+        success: () => {
+          queryClient.invalidateQueries({ queryKey: ["tasks-list"] });
+          queryClient.invalidateQueries({ queryKey: ["tasks-stats"] });
+          return "Status successfully updated.";
+        },
+        error: "Failed to update status."
+      }
+    );
+  };
+
   return (
     <Card className={`border border-border shadow-sm ${className}`}>
       <CardHeader>
@@ -30,11 +103,34 @@ function TaskCard({ task, className }: { task: Task; className?: string }) {
 
       <CardFooter className="justify-between items-center gap-4">
         <div className="flex flex-row gap-2">
-          <Button className="bg-destructive text-white">
-            <Trash />
-            Delete
-          </Button>
-          <Button className="">
+          {/* Delete confirmation dialogue */}
+          <Dialog>
+            <DialogTrigger
+              render={
+                <Button className="bg-destructive text-white">
+                  <Trash />
+                  Delete
+                </Button>
+              }
+            />
+            <DialogContent>
+              <DialogHeader></DialogHeader>
+              <p>Are you sure to delete this task?</p>
+              <DialogFooter>
+                <DialogClose render={<Button variant="outline">Cancel</Button>} />
+                <DialogClose
+                  render={
+                    <Button className="bg-destructive text-white" onClick={deleteHandler}>
+                      Confirm
+                    </Button>
+                  }
+                />
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
+          {/* Edit button */}
+          <Button onClick={() => onEdit(task)}>
             <SquarePen />
             Edit
           </Button>
@@ -51,9 +147,11 @@ function TaskCard({ task, className }: { task: Task; className?: string }) {
             }
           />
           <DropdownMenuContent>
-            <DropdownMenuItem>Todo</DropdownMenuItem>
-            <DropdownMenuItem>In Progress</DropdownMenuItem>
-            <DropdownMenuItem>Done</DropdownMenuItem>
+            {statusOptions.map((status) => (
+              <DropdownMenuItem key={status} onClick={() => handleStatusUpdate(status)}>
+                {status}
+              </DropdownMenuItem>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
       </CardFooter>

@@ -1,6 +1,7 @@
 import TaskList from "./components/TaskList";
 import { TaskCreateForm } from "./components/TaskCreateForm";
 import { Toaster } from "@/components/ui/toast";
+import TasksStatsCard from "./components/TasksStatsCard";
 
 function App() {
   return (
@@ -14,8 +15,12 @@ function App() {
       </header>
 
       <main className="min-h-0">
-        <div className="mx-auto h-full max-w-xl px-4 py-4">
-          <TaskList />
+        <div className="mx-auto flex h-full max-w-xl flex-col px-4 py-4">
+          <TasksStatsCard />
+          <div className="py-2"></div>
+          <div className="min-h-0 flex-1">
+            <TaskList />
+          </div>
         </div>
       </main>
 

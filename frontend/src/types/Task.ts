@@ -8,3 +8,10 @@ export interface Task {
 }
 
 export type TaskStatus = "Todo" | "In Progress" | "Done";
+
+export interface TaskStats {
+  total: number;
+  todo: number;
+  in_progress: number;
+  done: number;
+}
