@@ -14,8 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, SquarePen, Trash } from "lucide-react";
-import type { Task } from "@/types/Task";
-import type { TaskStatus } from "@/types/TaskStatus";
+import type { Task, TaskStatus } from "@/types/Task";
 
 function TaskCard({ task, className }: { task: Task; className?: string }) {
   return (

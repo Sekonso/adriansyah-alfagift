@@ -1,16 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Task } from "@/types/Task";
+import type { Task, TaskStatus } from "@/types/Task";
 import TaskCard from "@/components/TaskCard";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import type { TaskStatus } from "@/types/TaskStatus";
 
 function TaskList() {
   const statusList: TaskStatusFilter[] = ["Semua", "Todo", "In Progress", "Done"];
   const [activeStatus, setActiveStatus] = useState<TaskStatusFilter>("Semua");
 
   const { data, isPending, error } = useQuery({
-    queryKey: ["task list"],
+    queryKey: ["tasks-list"],
     queryFn: getTasks
   });
 
