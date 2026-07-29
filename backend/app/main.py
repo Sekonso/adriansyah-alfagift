@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.concurrency import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import task_router
@@ -7,6 +7,7 @@ from app.error_handlers import register_exception_handlers
 from app.core.config import FRONTEND_URL
 
 print(FRONTEND_URL)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

@@ -54,7 +54,7 @@ function TaskCard({
         loading: "Deleting task…",
         success: () => {
           queryClient.invalidateQueries({ queryKey: ["tasks-list"] });
-          queryClient.invalidateQueries({ queryKey: ["tasks-card"] });
+          queryClient.invalidateQueries({ queryKey: ["tasks-stats"] });
           return "Task successfully deleted.";
         },
         error: "Failed to delete task."
